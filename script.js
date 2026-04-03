@@ -66,29 +66,6 @@
   });
 
   /* ----------------------------------------------------------
-     Skill bar animation (animate width when scrolled into view)
-  ---------------------------------------------------------- */
-  var skillFills = document.querySelectorAll('.skill-fill');
-
-  var skillObserver = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          var el    = entry.target;
-          var level = el.getAttribute('data-level');
-          el.style.width = level + '%';
-          skillObserver.unobserve(el);
-        }
-      });
-    },
-    { threshold: 0.15 }
-  );
-
-  skillFills.forEach(function (fill) {
-    skillObserver.observe(fill);
-  });
-
-  /* ----------------------------------------------------------
      Smooth scroll with offset for fixed navbar (60px)
   ---------------------------------------------------------- */
   var NAV_HEIGHT = 68; // px — slightly more than nav height
