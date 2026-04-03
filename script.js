@@ -106,20 +106,52 @@
   });
 
   /* ----------------------------------------------------------
-     Contact form: basic feedback on submit
+     Email obfuscation — assembled at runtime from char codes
+     so the real address never exists as plain text in source
   ---------------------------------------------------------- */
-  var contactForm = document.getElementById('contactForm');
+  var _e = [105,97,109,115,109,105,100,100,121,54,64,103,109,97,105,108,46,99,111,109]
+             .map(function(c){ return String.fromCharCode(c); }).join('');
+
+  // Render the email link in the contact info panel
+  var emailLink = document.getElementById('contactEmailLink');
+  if (emailLink) {
+    emailLink.href        = 'mailto:' + _e;
+    emailLink.textContent = _e;
+  }
+
+  /* ----------------------------------------------------------
+     Contact form: build mailto from the obfuscated address
+  ---------------------------------------------------------- */
+  var contactForm   = document.getElementById('contactForm');
+  var submitBtn     = document.getElementById('contactSubmitBtn');
+
   if (contactForm) {
     contactForm.addEventListener('submit', function (e) {
-      var action = contactForm.getAttribute('action') || '';
-      if (action.indexOf('YOUR_FORM_ID') !== -1) {
-        e.preventDefault();
-        // Form not yet configured — fall back to mailto
-        var name     = document.getElementById('name').value;
-        var emailVal = document.getElementById('email').value;
-        var msg      = document.getElementById('message').value;
-        var body     = encodeURIComponent('From: ' + name + ' <' + emailVal + '>\n\n' + msg);
-        window.location.href = 'mailto:contact@warrigodson.site?subject=Portfolio+Contact&body=' + body;
+      e.preventDefault();
+      var name     = (document.getElementById('name').value     || '').trim();
+      var emailVal = (document.getElementById('email').value    || '').trim();
+      var msg      = (document.getElementById('message').value  || '').trim();
+
+      if (!name || !emailVal || !msg) return;
+
+      var subject = encodeURIComponent('Portfolio Contact from ' + name);
+      var body    = encodeURIComponent(
+        'Name: '  + name     + '\n' +
+        'Email: ' + emailVal + '\n\n' +
+        msg
+      );
+
+      window.location.href = 'mailto:' + _e + '?subject=' + subject + '&body=' + body;
+
+      // Visual feedback
+      if (submitBtn) {
+        submitBtn.textContent = 'Opening mail client...';
+        submitBtn.disabled    = true;
+        setTimeout(function () {
+          submitBtn.textContent = 'Send Message';
+          submitBtn.disabled    = false;
+          contactForm.reset();
+        }, 3000);
       }
     });
   }

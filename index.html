@@ -629,7 +629,7 @@
         <div class="contact-info">
           <div class="contact-item">
             <span class="contact-label">Email</span>
-            <a href="mailto:contact@warrigodson.site">contact@warrigodson.site</a>
+            <a id="contactEmailLink" href="#">Loading...</a>
           </div>
           <div class="contact-item">
             <span class="contact-label">Website</span>
@@ -646,8 +646,7 @@
           </div>
         </div>
 
-        <!-- Replace YOUR_FORM_ID with your Formspree form ID at https://formspree.io -->
-        <form class="contact-form" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <form class="contact-form" id="contactForm">
           <div class="form-group">
             <label for="name">Name</label>
             <input type="text" id="name" name="name" required placeholder="Your name" />
@@ -660,7 +659,7 @@
             <label for="message">Message</label>
             <textarea id="message" name="message" rows="5" required placeholder="How can I help?"></textarea>
           </div>
-          <button type="submit" class="btn btn-primary">Send Message</button>
+          <button type="submit" class="btn btn-primary" id="contactSubmitBtn">Send Message</button>
         </form>
 
       </div>
