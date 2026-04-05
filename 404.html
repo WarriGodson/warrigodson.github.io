@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Godson Warri</title>
+    <script>
+      // SPA redirect trick for GitHub Pages
+      // Store the full path in sessionStorage and redirect to root
+      var path = window.location.pathname + window.location.search + window.location.hash;
+      sessionStorage.setItem('spa-redirect', path);
+      window.location.replace('/');
+    </script>
+  </head>
+  <body></body>
+</html>
